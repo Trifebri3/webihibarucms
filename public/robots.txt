@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://instituthijauindonesia.or.id/sitemap.xml
