@@ -43,8 +43,8 @@
     </script>
 
     <!-- Favicons -->
-    <link href="{{asset('img/logo-ihi.png')}}" rel="icon">
-    <link href="{{asset('img/logo-ihi.png')}}" rel="apple-touch-icon">
+    <link href="{{asset('img/logo-ihi-white.png')}}" rel="icon">
+    <link href="{{asset('img/logo-ihi-white.png')}}" rel="apple-touch-icon">
 
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,32 +55,11 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="{{asset('lib/owlcarousel/assets/owl.carousel.min.css')}}" rel="stylesheet">
-    <link href="{{asset('lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css')}}" rel="stylesheet" />
-    <link rel="stylesheet" href="{{asset('vendors/aos/aos.css')}}">
-
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="{{asset('css/bootstrap.min.css')}}" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
-    <link href="{{asset('css/style.css')}}" rel="stylesheet">
-    <style>
-        @media (max-width: 400px) {
-            .brand-text {
-                display: none;
-            }
-        }
-
-        @media (max-width: 991.98px) {
-            .navbar-brand {
-                margin-right: auto;
-            }
-        }
-    </style>
+    <!-- Main Stylesheet (loaded via Vite) -->
+    @vite(['resources/css/app.css', 'resources/css/style.css'])
 </head>
 
-<body class="@yield('body-class')"">
+<body class="@yield('body-class')">
     <!-- Topbar Start -->
     <!-- <div class=" container-fluid py-2 border-bottom d-none d-lg-block">
     <div class="container">
@@ -140,12 +119,12 @@
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{asset('lib/easing/easing.min.js')}}"></script>
-    <script src="{{asset('lib/waypoints/waypoints.min.js')}}"></script>
-    <script src="{{asset('lib/owlcarousel/owl.carousel.min.js')}}"></script>
-    <script src="{{asset('lib/tempusdominus/js/moment.min.js')}}"></script>
-    <script src="{{asset('lib/tempusdominus/js/moment-timezone.min.js')}}"></script>
-    <script src="{{asset('lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js')}}"></script>
+    <script src="{{asset('img/lib/easing/easing.min.js')}}"></script>
+    <script src="{{asset('img/lib/waypoints/waypoints.min.js')}}"></script>
+    <script src="{{asset('img/lib/owlcarousel/owl.carousel.min.js')}}"></script>
+    <script src="{{asset('img/lib/tempusdominus/js/moment.min.js')}}"></script>
+    <script src="{{asset('img/lib/tempusdominus/js/moment-timezone.min.js')}}"></script>
+    <script src="{{asset('img/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js')}}"></script>
     <script src="{{asset('vendors/aos/aos.js')}}"></script>
 
     <!-- Template Javascript -->

@@ -51,7 +51,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.65) 100%);
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.82) 100%);
         z-index: 1;
     }
     
@@ -1251,9 +1251,9 @@
         <div class="row align-items-center gx-5">
             <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
                 <div class="about-collage-container">
-                    <img src="{{ asset('img/portfolio/ihi1.JPG') }}" class="collage-img-main" alt="IHI Portfolio 1">
-                    <img src="{{ asset('img/portfolio/ihi2.JPG') }}" class="collage-img-sub1" alt="IHI Portfolio 2">
-                    <img src="{{ asset('img/portfolio/ihi3.JPG') }}" class="collage-img-sub2" alt="IHI Portfolio 3">
+                    <img src="{{ asset('img/about/about1.jpg') }}" class="collage-img-main" alt="IHI Portfolio 1">
+                    <img src="{{ asset('img/about/about2.JPG') }}" class="collage-img-sub1" alt="IHI Portfolio 2">
+                    <img src="{{ asset('img/about/about3.jpg') }}" class="collage-img-sub2" alt="IHI Portfolio 3">
                 </div>
             </div>
             <div class="col-lg-6" data-aos="fade-left">
@@ -1400,7 +1400,10 @@
                     <div class="program-slide-logo-wrapper">
                         <img src="{{ $pSlide['logo'] }}" class="program-slide-logo" alt="">
                     </div>
-                    <h3 class="program-slide-title">{{ $pSlide['nama'] }}</h3>
+                    <h3 class="program-slide-title"
+    style="color:#ffffff !important; font-weight:700; font-size:clamp(1.8rem,3vw,2.8rem); line-height:1.2; text-shadow:0 3px 12px rgba(0,0,0,.45); margin-bottom:1rem;">
+    {{ $pSlide['nama'] }}
+</h3>
                     <p class="program-slide-desc">{{ $pSlide['deskripsi'] }}</p>
                     <a href="{{ $pSlide['link'] }}" class="program-slide-btn">
                         {{ __('Lihat Selengkapnya') }} <i class="fas fa-arrow-right ms-2" style="font-size: 0.8rem;"></i>
@@ -1626,6 +1629,14 @@
                     @foreach($galleries as $index => $gal)
                     <span class="gallery-indicator-dot {{ $index === 0 ? 'active' : '' }}" onclick="gotoGallerySlide({{ $index }})" data-index="{{ $index }}"></span>
                     @endforeach
+                </div>
+
+                <!-- View All Gallery Button -->
+                <div class="mt-4 pt-2">
+                    <a href="{{ route('viewGaleri') }}" class="btn btn-outline-success px-4 py-2.5 fw-bold d-inline-flex align-items-center gap-2" style="border-radius: 8px; border-width: 2px; font-family: 'Jost', sans-serif; transition: all 0.3s ease;">
+                        <span>{{ __('Lihat Semua Galeri') }}</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
 

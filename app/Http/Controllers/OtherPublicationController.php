@@ -38,7 +38,7 @@ class OtherPublicationController extends Controller
             'content' => 'nullable|string',
             'content_en' => 'nullable|string',
             'banner' => 'required|image|max:3072', // max 3MB
-            'pdf_file' => 'nullable|mimes:pdf|max:10240', // max 10MB
+            'pdf_file' => 'nullable|mimes:pdf|max:20480', // max 10MB
             'type_id' => 'required|exists:publication_types,id',
             'program_id' => 'nullable|exists:programs,id',
             'subprogram_id' => 'nullable|exists:publication_subprograms,id',

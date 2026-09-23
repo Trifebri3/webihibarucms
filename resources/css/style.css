@@ -1,0 +1,338 @@
+@import './bootstrap.min.css';
+@import '../lib/owlcarousel/assets/owl.carousel.min.css';
+@import '../lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css';
+@import '../vendors/aos/aos.css';
+@reference "./app.css";
+
+/* Fix Bootstrap .collapse conflict with Tailwind .collapse utility */
+.collapse {
+    visibility: visible !important;
+}
+
+/********** IHI Premium Design System & CSS (Tailwind Refactored) **********/
+:root {
+    --primary: #1e3d2f;      
+    --accent: #2d5a44;       
+    --accent-hover: #173025;
+    --dark: #0f172a;         
+    --light: #f8fafc;        
+    --secondary: #334155;   
+    --gray-text: #64748b;
+    --border-color: #e2e8f0;
+}
+
+/* Base Reset & Fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    @apply font-sans text-dark bg-white leading-relaxed;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-extrabold text-dark;
+}
+
+a {
+    @apply text-primary transition-all duration-250 no-underline;
+}
+
+a:hover {
+    @apply text-accent-hover no-underline;
+}
+
+/* Custom Selection */
+::selection {
+    @apply bg-primary text-white;
+}
+
+/* Sticky Navbar Container with Glassmorphism */
+.main-navbar-container {
+    @apply py-[15px] border-b border-black/5;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+
+/* Active transparent look on home hero - Desktop only */
+@media (min-width: 992px) {
+    .home-page .main-navbar-container {
+        @apply absolute w-full top-0 left-0 z-[1000] border-b border-white/15 shadow-none;
+        background: rgba(255, 255, 255, 0.08) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .home-page .main-navbar-container.scrolled {
+        @apply fixed top-0 left-0 w-full py-[10px] border-b border-black/5 shadow-md;
+        background: rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(12px) saturate(180%);
+        -webkit-backdrop-filter: blur(12px) saturate(180%);
+    }
+
+    /* Navbar text contrast control for home page transparent state */
+    .home-page .main-navbar-container:not(.scrolled) .navbar-nav .nav-link {
+        @apply !text-white;
+    }
+    .home-page .main-navbar-container:not(.scrolled) .brand-text {
+        @apply !text-white;
+    }
+    .home-page .main-navbar-container:not(.scrolled) .navbar-toggler-icon {
+        @apply invert-0;
+    }
+    .home-page .main-navbar-container:not(.scrolled) .navbar-toggler {
+        @apply bg-white/20;
+    }
+
+    /* Switch to white logo on transparent/dark hero navbar */
+    .home-page .main-navbar-container:not(.scrolled) .navbar-brand .logo-default {
+        display: none !important;
+    }
+    .home-page .main-navbar-container:not(.scrolled) .navbar-brand .logo-dark-bg {
+        display: block !important;
+    }
+}
+
+/* Navbar Logo Switching */
+.navbar-brand .logo-default {
+    display: block;
+}
+
+.navbar-brand .logo-dark-bg {
+    display: none;
+}
+
+/* Support for generic dark mode or dark navbar background */
+.main-navbar-container.navbar-dark .navbar-brand .logo-default,
+.main-navbar-container.bg-dark .navbar-brand .logo-default,
+.main-navbar-container.is-dark .navbar-brand .logo-default,
+.main-navbar-container.has-dark-bg .navbar-brand .logo-default,
+body.dark-mode .main-navbar-container .navbar-brand .logo-default {
+    display: none !important;
+}
+
+.main-navbar-container.navbar-dark .navbar-brand .logo-dark-bg,
+.main-navbar-container.bg-dark .navbar-brand .logo-dark-bg,
+.main-navbar-container.is-dark .navbar-brand .logo-dark-bg,
+.main-navbar-container.has-dark-bg .navbar-brand .logo-dark-bg,
+body.dark-mode .main-navbar-container .navbar-brand .logo-dark-bg {
+    display: block !important;
+}
+
+/* Navbar Elements */
+.navbar-brand img {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-brand:hover img {
+    @apply scale-105;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    @apply font-medium text-[0.92rem] text-secondary-slate ml-[16px] py-[10px] relative;
+    font-family: 'Jost', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+    @apply !text-primary;
+}
+
+.navbar-toggler {
+    @apply border-none bg-black/5 p-[8px] rounded-md;
+    transition: background-color 0.2s;
+}
+
+.navbar-toggler:hover {
+    @apply bg-black/10;
+}
+
+.navbar-toggler-icon {
+    @apply invert-[0.8];
+}
+
+/* Dropdown Menu & Smooth Hover Slide-up styling */
+@keyframes navDropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-menu {
+    @apply border border-black/5 shadow-lg rounded-xl p-[10px] bg-white;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(10px);
+    display: none;
+}
+
+.dropdown-menu.show {
+    @apply !block;
+}
+
+@media (min-width: 992px) {
+    .navbar-nav .nav-item.dropdown:hover .dropdown-menu {
+        @apply !block;
+        animation: navDropdownFade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+}
+
+.dropdown-item {
+    @apply font-medium text-[0.95rem] text-secondary-slate px-[18px] py-[10px] rounded-lg;
+    font-family: 'Jost', sans-serif;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dropdown-item:hover {
+    @apply !bg-green-50 !text-primary !pl-[22px] !translate-x-1;
+}
+
+/* Main CTA Button */
+.main-cta-button {
+    @apply border-none rounded-lg text-white font-bold flex items-center justify-center gap-2 px-[24px] py-[10px] shadow-md;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-primary)) !important;
+    font-family: 'Jost', sans-serif;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.main-cta-button:hover {
+    @apply !-translate-y-0.5 !shadow-lg;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent-hover)) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    @apply bg-primary border-primary text-white font-bold;
+    font-family: 'Jost', sans-serif;
+}
+
+.btn-primary:hover {
+    @apply !bg-accent !border-accent;
+}
+
+.btn-success {
+    @apply bg-accent border-accent font-bold;
+    font-family: 'Jost', sans-serif;
+}
+
+.btn-success:hover {
+    @apply !bg-accent-hover !border-accent-hover !shadow-md;
+}
+
+/* Back to top btn */
+.back-to-top {
+    @apply fixed right-[30px] bottom-[30px] w-[46px] h-[46px] rounded-full hidden items-center justify-center z-[999] bg-primary text-white shadow-md border-none;
+    transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+    @apply bg-accent text-white -translate-y-0.5;
+}
+
+/* Footer Section */
+.main-footer-bg, footer {
+    @apply bg-light text-secondary-slate text-[0.92rem] border-t border-border-slate;
+}
+
+footer h4 {
+    @apply font-bold text-[1.15rem] text-dark relative pb-[12px];
+    font-family: 'Outfit', sans-serif;
+}
+
+footer h4::after {
+    @apply absolute left-0 bottom-0 w-10 h-[3px] bg-primary;
+    content: '';
+}
+
+footer a {
+    @apply text-secondary-slate no-underline transition-all duration-200;
+}
+
+footer a:hover {
+    @apply text-primary pl-[4px];
+}
+
+footer .btn-primary {
+    @apply bg-primary border-primary;
+}
+
+footer .btn-primary:hover {
+    @apply bg-accent border-accent;
+}
+
+/* Carousel and Owl Styles overrides */
+.price-carousel::after {
+    display: none;
+}
+
+.price-carousel .owl-nav {
+    @apply mt-[25px] flex justify-center gap-2.5;
+}
+
+.price-carousel .owl-nav .owl-prev,
+.price-carousel .owl-nav .owl-next {
+    @apply w-[44px] h-[44px] rounded-full bg-white text-primary shadow-sm flex items-center justify-center text-[1.2rem];
+    transition: all 0.25s ease;
+}
+
+.price-carousel .owl-nav .owl-prev:hover,
+.price-carousel .owl-nav .owl-next:hover {
+    @apply !bg-primary !text-white;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        @apply bg-white p-[20px] rounded-lg mt-[15px] shadow-sm border border-slate-100;
+    }
+    
+    .navbar-light .navbar-nav .nav-link {
+        @apply !ml-0 !py-[12px] !border-b !border-slate-100 !text-secondary-slate;
+    }
+    
+    .navbar-light .navbar-nav .nav-link:last-child {
+        @apply border-none;
+    }
+    
+    .home-page .main-navbar-container:not(.scrolled) .navbar-collapse .nav-link {
+        @apply !text-secondary-slate;
+    }
+    
+    /* Subpage Hero Banners Mobile Sizing */
+    .ngo-header, .team-hero, .pub-hero {
+        @apply !pt-[100px] !pb-[60px];
+    }
+    
+    .ngo-header h1, .team-hero h1, .pub-hero h1 {
+        @apply !text-3xl;
+    }
+    
+    .ngo-header p, .team-hero p, .pub-hero p {
+        @apply !text-base px-3.5;
+    }
+    
+    /* Logo scaling on mobile */
+    .navbar-brand img {
+        @apply !max-h-12 w-auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ngo-header h1, .team-hero h1, .pub-hero h1 {
+        @apply !text-2xl;
+    }
+    .ngo-header, .team-hero, .pub-hero {
+        @apply !pt-[90px] !pb-[50px];
+    }
+}

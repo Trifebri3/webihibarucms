@@ -204,10 +204,10 @@
         };
 
         if (document.getElementById('editor')) {
-            new Jodit('#editor', joditConfig);
+            window.joditEditor = new Jodit('#editor', joditConfig);
         }
         if (document.getElementById('editor_en')) {
-            new Jodit('#editor_en', joditConfig);
+            window.joditEditorEn = new Jodit('#editor_en', joditConfig);
         }
     </script>
 </body>

@@ -1,7 +1,7 @@
 <style>
     /* Clean Minimalist Footer Styles */
     .main-footer {
-        background-color: #f8fafc; /* Ultra Light Off-White background */
+        background-color: #f8fafc;
         color: #475569;
         font-family: 'Outfit', sans-serif;
         font-size: 0.95rem;
@@ -96,7 +96,7 @@
         display: flex;
         background-color: #ffffff;
         border: 1px solid #cbd5e0;
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 5px;
         transition: all 0.3s ease;
     }
@@ -124,7 +124,7 @@
         background-color: var(--primary) !important;
         color: #ffffff !important;
         border: none !important;
-        border-radius: 4px !important;
+        border-radius: 6px !important;
         font-family: 'Jost', sans-serif;
         font-weight: 700;
         padding: 10px 24px !important;
@@ -215,11 +215,13 @@
 <footer class="main-footer">
     <div class="container footer-top">
         <div class="row g-5">
-            <!-- Column 1: Brand & Contact -->
+            <!-- Column 1: Brand & Contact Info -->
             <div class="col-lg-4 col-md-4">
-                <div class="d-flex align-items-center gap-3 mb-4">
-                    <img src="{{ asset('img/logo-ihi.png') }}" alt="Logo IHI" style="max-height: 55px;">
-                </div>
+<div class="d-flex align-items-center gap-3 mb-4">
+    <img src="https://program.instituthijauindonesia.or.id/images/logo.webp"
+         alt="Logo Institut Hijau Indonesia"
+         style="height:60px; width:auto; object-fit:contain;">
+</div>
                 <p class="footer-desc">{{ __('Wadah edukasi, advokasi, dan perjuangan bersama menuju peradaban Indonesia yang adil, demokratis, dan lestari secara ekologis.') }}</p>
                 <div class="footer-contact-info">
                     <p>
@@ -238,22 +240,40 @@
                 <h4 class="footer-title">{{ __('Tautan Cepat') }}</h4>
                 <ul class="footer-links-list">
                     <li class="footer-link-item">
-                        <a href="{{ route('viewHome') }}"><i class="fas fa-chevron-right text-success" style="font-size: 0.75rem; color: var(--primary) !important;"></i> {{ __('Beranda') }}</a>
+                        <a href="{{ route('viewHome') }}">
+                            <i class="fas fa-chevron-right text-xs text-primary"></i>
+                            {{ __('Beranda') }}
+                        </a>
                     </li>
                     <li class="footer-link-item">
-                        <a href="{{ route('viewTentangKami') }}"><i class="fas fa-chevron-right text-success" style="font-size: 0.75rem; color: var(--primary) !important;"></i> {{ __('Tentang Kami') }}</a>
+                        <a href="{{ route('viewTentangKami') }}">
+                            <i class="fas fa-chevron-right text-xs text-primary"></i>
+                            {{ __('Tentang Kami') }}
+                        </a>
                     </li>
                     <li class="footer-link-item">
-                        <a href="{{ route('viewHome') }}/#program-kami"><i class="fas fa-chevron-right text-success" style="font-size: 0.75rem; color: var(--primary) !important;"></i> {{ __('Program Gerakan') }}</a>
+                        <a href="{{ route('viewHome') }}/#program-kami">
+                            <i class="fas fa-chevron-right text-xs text-primary"></i>
+                            {{ __('Program Gerakan') }}
+                        </a>
                     </li>
                     <li class="footer-link-item">
-                        <a href="{{ route('viewTim') }}"><i class="fas fa-chevron-right text-success" style="font-size: 0.75rem; color: var(--primary) !important;"></i> {{ __('Tim Kami') }}</a>
+                        <a href="{{ route('viewTim') }}">
+                            <i class="fas fa-chevron-right text-xs text-primary"></i>
+                            {{ __('Tim Kami') }}
+                        </a>
                     </li>
                     <li class="footer-link-item">
-                        <a href="{{ route('viewPublikasi') }}"><i class="fas fa-chevron-right text-success" style="font-size: 0.75rem; color: var(--primary) !important;"></i> {{ __('Kabar & Publikasi') }}</a>
+                        <a href="{{ route('viewPublikasi') }}">
+                            <i class="fas fa-chevron-right text-xs text-primary"></i>
+                            {{ __('Kabar & Publikasi') }}
+                        </a>
                     </li>
                     <li class="footer-link-item">
-                        <a href="{{ route('viewKontakKami') }}"><i class="fas fa-chevron-right text-success" style="font-size: 0.75rem; color: var(--primary) !important;"></i> {{ __('Kontak Kami') }}</a>
+                        <a href="{{ route('viewKontakKami') }}">
+                            <i class="fas fa-chevron-right text-xs text-primary"></i>
+                            {{ __('Kontak Kami') }}
+                        </a>
                     </li>
                 </ul>
             </div>
@@ -272,11 +292,11 @@
                 </div>
                 
                 <div class="footer-social-links">
-                    <a class="footer-social-btn" href="https://www.facebook.com/instituthijauindonesia" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a class="footer-social-btn" href="https://x.com/instituthijau" target="_blank"><i class="fab fa-twitter"></i></a>
-                    <a class="footer-social-btn" href="https://www.instagram.com/instituthijauindonesia/" target="_blank"><i class="fab fa-instagram"></i></a>
-                    <a class="footer-social-btn" href="https://www.linkedin.com/in/institut-hijau-indonesia-b270743ab/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                    <a class="footer-social-btn" href="https://www.youtube.com/@instituthijauindonesia/videos" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a class="footer-social-btn" href="https://www.facebook.com/instituthijauindonesia" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a class="footer-social-btn" href="https://x.com/instituthijau" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a class="footer-social-btn" href="https://www.instagram.com/instituthijauindonesia/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a class="footer-social-btn" href="https://www.linkedin.com/in/institut-hijau-indonesia-b270743ab/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="footer-social-btn" href="https://www.youtube.com/@instituthijauindonesia/videos" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                 </div>
             </div>
         </div>

@@ -65,6 +65,15 @@ Route::prefix('/admin')->middleware('admin')->group(function () {
     Route::resource('/teams', AdminPengurusController::class, ['as' => 'admin']);
     Route::post('/ads/toggle-status/{id}', [AdController::class, 'toggleStatus'])->name('admin.ads.toggleStatus');
     Route::resource('/ads', AdController::class, ['as' => 'admin']);
+
+    // AI Assistant Routes (OpenRouter & Gemini)
+    Route::controller(\App\Http\Controllers\Admin\AiController::class)->prefix('ai')->name('admin.ai.')->group(function () {
+        Route::post('/generate', 'generate')->name('generate');
+        Route::post('/translate', 'translate')->name('translate');
+        Route::get('/settings', 'getSettings')->name('settings.get');
+        Route::post('/settings', 'saveSettings')->name('settings.save');
+        Route::post('/test', 'test')->name('test');
+    });
 });
 
 Route::post('/jodit/upload', [JoditController::class, 'upload'])->name('jodit.upload');

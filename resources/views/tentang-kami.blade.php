@@ -109,10 +109,10 @@
             <div class="col-lg-6 mb-5 mb-lg-0">
                 <div class="row g-3">
                     <div class="col-6">
-                        <img class="img-fluid rounded shadow-sm w-100" src="{{asset('img/portfolio/ihi1.JPG')}}" style="object-fit: cover; height: 280px;" alt="">
+                        <img class="img-fluid rounded shadow-sm w-100" src="{{ asset('img/about/about2.JPG') }}" style="object-fit: cover; height: 280px;" alt="">
                     </div>
                     <div class="col-6">
-                        <img class="img-fluid rounded shadow-sm w-100 mt-4" src="{{asset('img/portfolio/ihi2.JPG')}}" style="object-fit: cover; height: 280px;" alt="">
+                        <img class="img-fluid rounded shadow-sm w-100 mt-4" src="{{ asset('img/about/about1.jpg') }}" style="object-fit: cover; height: 280px;" alt="">
                     </div>
                 </div>
             </div>

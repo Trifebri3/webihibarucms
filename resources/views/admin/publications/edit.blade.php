@@ -314,7 +314,7 @@
                                             </div>
                                             @endif
                                             <input type="file" name="pdf_file" id="pdf_file" class="form-control" accept="application/pdf">
-                                            <small class="text-muted mt-1 d-block">Berkas PDF ini akan diunduh secara resmi oleh pengunjung melalui gate form (maks 10MB).</small>
+                                            <small class="text-muted mt-1 d-block">Berkas PDF ini akan diunduh secara resmi oleh pengunjung melalui gate form (maks 20MB).</small>
                                         </div>
                                     </div>
                                 </div>

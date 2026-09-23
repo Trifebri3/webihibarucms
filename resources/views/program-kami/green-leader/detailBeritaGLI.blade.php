@@ -27,16 +27,8 @@
 
     <!--====== Favicon Icon ======-->
     <link rel="shortcut icon" href="{{asset('img/logo-program/Logo-GLI.png')}}" type="image/png">
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="{{asset('css/bootstrap.min.css')}}">
-    <link rel="stylesheet" href="{{asset('css/animate.css')}}">
-    <link rel="stylesheet" href="{{asset('css/LineIcons.css')}}">
-    <link rel="stylesheet" href="{{asset('css/owl.carousel.css')}}">
-    <link rel="stylesheet" href="{{asset('css/owl.theme.css')}}">
-    <link rel="stylesheet" href="{{asset('css/magnific-popup.css')}}">
-    <link rel="stylesheet" href="{{asset('css/nivo-lightbox.css')}}">
-    <link rel="stylesheet" href="{{asset('css/main.css')}}">
-    <link rel="stylesheet" href="{{asset('css/responsive.css')}}">
+    <!-- Program Style (loaded via Vite) -->
+    @vite('resources/css/program.css')
 
 </head>
 

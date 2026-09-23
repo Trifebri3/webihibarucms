@@ -147,13 +147,13 @@ class BeritaController extends Controller
         $request->validate([
             'kategori' => 'required',
             'judul' => 'required',
-            'judul_en' => 'required',
+            'judul_en' => 'nullable|string',
             'penulis' => 'required',
             'ringkasan' => 'required',
-            'ringkasan_en' => 'required',
+            'ringkasan_en' => 'nullable|string',
             'tanggal' => 'required',
             'editor' => 'required',
-            'editor_en' => 'required',
+            'editor_en' => 'nullable|string',
             'thumbnail' => 'required|image|max:2048',
             'status' => 'required'
         ]);
@@ -202,13 +202,13 @@ class BeritaController extends Controller
         $request->validate([
             'kategori' => 'required',
             'judul' => 'required',
-            'judul_en' => 'required',
+            'judul_en' => 'nullable|string',
             'penulis' => 'required',
             'ringkasan' => 'required',
-            'ringkasan_en' => 'required',
+            'ringkasan_en' => 'nullable|string',
             'tanggal' => 'required',
             'editor' => 'required',
-            'editor_en' => 'required',
+            'editor_en' => 'nullable|string',
             'thumbnail' => 'nullable|image|max:2048',
             'status' => 'required'
         ]);
